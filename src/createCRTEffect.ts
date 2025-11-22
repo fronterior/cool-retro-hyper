@@ -146,5 +146,8 @@ export function createCRTEffect({
 
       return [x + cx * (1 + dist) * dist, y + cy * (1 + dist) * dist]
     },
+    dispose() {
+      saveTarget.dispose()
+    },
   }
 }

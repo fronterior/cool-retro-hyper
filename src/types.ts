@@ -1,5 +1,6 @@
 import { Pass } from 'postprocessing'
 import type { FontWeight, Terminal } from 'xterm'
+import type { WebGLRenderTarget } from 'three'
 
 export type CoolRetroHyperConfiguration = {
   fps?: number
@@ -26,6 +27,7 @@ export type CoolRetroHyperConfiguration = {
 export type CRTEffect = {
   passes: Pass[]
   coordinateTransform?: (x: number, y: number) => [number, number]
+  dispose: () => void
 }
 
 // https://github.com/vercel/hyper/blob/2a7bb18259d975f27b30b502af1be7576f6f5656/typings/config.d.ts

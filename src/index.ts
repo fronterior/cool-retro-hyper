@@ -73,6 +73,10 @@ export function decorateHyper(
         .then(() => this.updateXTerms())
     }
 
+    componentWillUnmount() {
+      CoolRetroHyper.xTermConnector.cleanup()
+    }
+
     updateXTerms() {
       const state = window.store.getState()
       const activeRootId = state.termGroups.activeRootGroup
