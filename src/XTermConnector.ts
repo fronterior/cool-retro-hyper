@@ -125,6 +125,7 @@ export class XTermConnector {
     this.shaderPasses = passes.filter(
       (pass) => pass instanceof Pass && !(pass instanceof EffectPass),
     )
+    this.passes = passes
   }
 
   getLayers(term: Terminal) {
@@ -150,7 +151,6 @@ export class XTermConnector {
 
     this.setPasses(crtEffect.passes)
     this.options = { fps }
-    this.passes = crtEffect.passes
     this.screenElement = xTerm._core.screenElement
 
     this.resetScreenElementOpacity = (() => {
