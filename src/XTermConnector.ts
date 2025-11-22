@@ -319,4 +319,8 @@ export class XTermConnector {
       }
     })
   }
+
+  cleanup() {
+    this.cancelDraw()
+  }
 }
