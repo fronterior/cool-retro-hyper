@@ -1,4 +1,5 @@
 import { EffectComposer, EffectPass, Pass, RenderPass } from 'postprocessing'
+import * as THREE from 'three'
 import {
   CanvasTexture,
   Clock,
@@ -36,6 +37,7 @@ export class XTermConnector {
   private renderPasse = new RenderPass(this.scene, this.camera)
   private shaderPasses: Pass[] = []
   private passes: Pass[] = []
+  private currentCRTEffect?: CRTEffect
   private screenElement: HTMLElement
 
   private cancelDraw = () => {}
@@ -107,25 +109,28 @@ export class XTermConnector {
     }
   }
 
-  private setPasses(passes: Pass[]) {
+  private setPasses(crtEffect: CRTEffect) {
     const { composer } = this
     composer.removeAllPasses()
     for (const pass of this.passes) {
       pass.dispose()
     }
 
+    this.currentCRTEffect?.dispose()
+    this.currentCRTEffect = crtEffect
+
     composer.addPass(this.renderPasse)
-    if (passes.length) {
-      passes[passes.length - 1]!.renderToScreen = true
-      for (const pass of passes) {
+    if (crtEffect.passes.length) {
+      crtEffect.passes[crtEffect.passes.length - 1]!.renderToScreen = true
+      for (const pass of crtEffect.passes) {
         composer.addPass(pass)
       }
     }
 
-    this.shaderPasses = passes.filter(
+    this.shaderPasses = crtEffect.passes.filter(
       (pass) => pass instanceof Pass && !(pass instanceof EffectPass),
     )
-    this.passes = passes
+    this.passes = crtEffect.passes
   }
 
   getLayers(term: Terminal) {
@@ -149,7 +154,7 @@ export class XTermConnector {
 
     this.resetScreenElementOpacity()
 
-    this.setPasses(crtEffect.passes)
+    this.setPasses(crtEffect)
     this.options = { fps }
     this.screenElement = xTerm._core.screenElement
 
@@ -336,6 +341,9 @@ export class XTermConnector {
     }
     this.passes = []
     this.shaderPasses = []
+
+    this.currentCRTEffect?.dispose()
+    this.currentCRTEffect = undefined
 
     this.dispose()
     this.scene.clear()

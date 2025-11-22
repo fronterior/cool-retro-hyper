@@ -41,7 +41,6 @@ export function decorateHyper(
 
     private noiseTexture!: Awaited<typeof CoolRetroHyper.noiseTexturePromise>
     private userEffectPasses: EffectPass[] = []
-    private currentCRTEffect?: ReturnType<typeof createCRTEffect>
 
     constructor(props: HyperComponentProps, context: Record<string, unknown>) {
       super(props, context)
@@ -75,7 +74,6 @@ export function decorateHyper(
     }
 
     componentWillUnmount() {
-      this.currentCRTEffect?.saveTarget?.dispose()
       CoolRetroHyper.xTermConnector.cleanup()
     }
 
@@ -105,16 +103,12 @@ export function decorateHyper(
 
       const options = Object.assign({}, CoolRetroHyper.defaultConfig)
 
-      this.currentCRTEffect?.saveTarget?.dispose()
-
       const crtEffect = createCRTEffect({
         crtOptions: window.config.getConfig()?.coolRetroHyper?.crt ?? {},
         noiseTexture: this.noiseTexture,
         userEffectPasses: this.userEffectPasses,
         glslEffects,
       })
-
-      this.currentCRTEffect = crtEffect
 
       CoolRetroHyper.xTermConnector.connect({
         xTerm: firstVisibleTerm.term,
