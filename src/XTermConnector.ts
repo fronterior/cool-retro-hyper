@@ -322,5 +322,29 @@ export class XTermConnector {
 
   cleanup() {
     this.cancelDraw()
+
+    this.removeMouseHandlers()
+
+    clearTimeout(this.debounceTimeout)
+    this.debounceTimeout = undefined
+
+    this.resizeObserver?.disconnect()
+    this.resizeObserver = undefined
+
+    for (const pass of this.passes) {
+      pass.dispose()
+    }
+    this.passes = []
+    this.shaderPasses = []
+
+    this.dispose()
+    this.scene.clear()
+
+    this.composer.dispose()
+    this.renderer.dispose()
+
+    this.resetScreenElementOpacity()
+
+    this.canvas.parentNode?.removeChild(this.canvas)
   }
 }
