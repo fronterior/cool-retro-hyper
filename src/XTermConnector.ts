@@ -109,7 +109,7 @@ export class XTermConnector {
     }
   }
 
-  private setPasses(crtEffect: CRTEffect) {
+  private applyCRTEffect(crtEffect: CRTEffect) {
     const { composer } = this
     composer.removeAllPasses()
     for (const pass of this.passes) {
@@ -154,7 +154,7 @@ export class XTermConnector {
 
     this.resetScreenElementOpacity()
 
-    this.setPasses(crtEffect)
+    this.applyCRTEffect(crtEffect)
     this.options = { fps }
     this.screenElement = xTerm._core.screenElement
 
